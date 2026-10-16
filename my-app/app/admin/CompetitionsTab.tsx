@@ -50,7 +50,7 @@ export default function CompetitionsTab(){
     }
 
     async function handleDeleteComp(c:Competition) {
-        if (!confirm(`Opravdu smazat zavod ${c.name}?`)) return;
+        if (!confirm(`Opravdu smazat závod ${c.name}?`)) return;
         const {error} = await supabase
         .from('competitions')
         .delete()
@@ -82,46 +82,43 @@ export default function CompetitionsTab(){
     return(
     <>
         <h2>Závody</h2>
-        {!editingComp && !showAddComp && <button onClick={() => setShowAddComp(true)}>Přidat závod</button>}
+        {!editingComp && !showAddComp && <button onClick = {() => setShowAddComp(true)}>Přidat závod</button>}
         {showAddComp && <section>
             <h3>Přidat</h3>
             <form onSubmit={handleAddComp}>
                 <div>
-                    <label>Název</label>
-                    <input type='text' name='name' required/>
+                    <label>Název<input type = 'text' name = 'name' required/></label>
                 </div>
                 <div>
-                    <label>Datum</label>
-                    <input type='date' name='date' required/>
+                    <label>Datum<input type = 'date' name = 'date' required/></label>
                 </div>
                 <div>
-                    <label>Místo</label>
-                    <input type='text' name='location'/>
+                    <label>Místo<input type = 'text' name = 'location'/></label>
                 </div>
-                <button type='submit'>Přidat</button>
-                <button type='button' onClick={() => setShowAddComp(false)}>Zrusit</button>
+                <button type = 'submit'>Přidat</button>
+                <button type = 'button' onClick = {() => setShowAddComp(false)}>Zrušit</button>
             </form>
             </section>}
         {editingComp && (<section>
             <h3>Upravit</h3>
             <form onSubmit={handleSaveComp}>
                 <div>
-                    <label>Název</label>
-                    <input type = 'text' value={editingComp.name}
-                    onChange={(e)=>setEditingComp({...editingComp,name:e.target.value})} required/>
+                    <label>Název<input type = 'text' value = {editingComp.name}
+                        onChange = {(e)=>setEditingComp({...editingComp,name:e.target.value})} required/>
+                    </label>
                 </div>
                 <div>
-                    <label>Datum</label>
-                    <input type='date' value={editingComp.date}
-                    onChange={(e) => setEditingComp({...editingComp,date:e.target.value})} required/>
+                    <label>Datum<input type = 'date' value = {editingComp.date}
+                        onChange = {(e) => setEditingComp({...editingComp,date:e.target.value})} required/>
+                    </label>
                 </div>
                 <div>
-                    <label>Místo</label>
-                    <input type='text' value={editingComp.location ? editingComp.location : ''}
-                    onChange={(e) => setEditingComp({...editingComp,location:e.target.value})}/>
+                    <label>Místo<input type='text' value={editingComp.location ? editingComp.location : ''}
+                        onChange = {(e) => setEditingComp({...editingComp,location:e.target.value})}/>
+                    </label>
                 </div>
-                <button type='submit'>Upravit</button>
-                <button type='button' onClick={() => setEditingComp(null)}>Zrusit</button>
+                <button type = 'submit'>Uložit</button>
+                <button type = 'button' onClick={() => setEditingComp(null)}>Zrušit</button>
             </form>
         </section>)}
         <section>
@@ -142,8 +139,8 @@ export default function CompetitionsTab(){
                             <td>{c.location}</td>
                             <td>
                                 <div>
-                                    <button onClick={() => {setEditingComp(c); setShowAddComp(false)}}>Upravit</button>
-                                    <button onClick={() => handleDeleteComp(c)}>Smazat</button>
+                                    <button onClick = {() => {setEditingComp(c); setShowAddComp(false)}}>Upravit</button>
+                                    <button onClick = {() => handleDeleteComp(c)}>Smazat</button>
                                 </div>
                             </td>
                         </tr>

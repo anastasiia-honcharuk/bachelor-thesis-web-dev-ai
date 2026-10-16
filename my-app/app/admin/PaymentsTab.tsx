@@ -100,8 +100,9 @@ export default function PaymentsTab(){
         <>
             <h2>Platby</h2>
             <section>
-                <label>Generovat platby</label>
-                <input type='month' value={paymentMonth} onChange={(e) => setPaymentMonth(e.target.value)}/>
+                <label>Generovat platby<input type='month' value={paymentMonth}
+                    onChange={(e) => setPaymentMonth(e.target.value)}/>
+                </label>
                 <button onClick={generatePayments}>Generovat</button>
             </section>
             {editingPayment && (
@@ -109,19 +110,19 @@ export default function PaymentsTab(){
                     <h3>Upravit</h3>
                     <form onSubmit={handleSavePayment}>
                         <div>
-                            <label>Částka</label>
-                            <input type= 'number' value={editingPayment.amount.toString()} min = {0} 
-                            onChange={(e) => setEditingPayment({...editingPayment,amount:Number(e.target.value)})}/>
+                            <label>Částka<input type= 'number' value={editingPayment.amount.toString()} min = {0} 
+                                onChange={(e) => setEditingPayment({...editingPayment,amount:Number(e.target.value)})}/>
+                            </label>
                         </div>
                         <div>
                             <label htmlFor = 'status'>Stav</label>
                             <select name = 'status' id='status' onChange={(e) => setEditingPayment({...editingPayment,status: e.target.value})} value={editingPayment.status} required>
-                                <option value = 'pending'>Cekajici</option>
+                                <option value = 'pending'>Čekající</option>
                                 <option value = 'paid'>Zaplacena</option>
                             </select>
                         </div>
-                        <button type='submit'>Upravit</button>
-                        <button type = 'button' onClick={() => setEditingPayment(null)}>Zrusit</button>
+                        <button type='submit'>Uložit</button>
+                        <button type = 'button' onClick={() => setEditingPayment(null)}>Zrušit</button>
                     </form>
                 </section>
             )}
@@ -141,8 +142,8 @@ export default function PaymentsTab(){
                             <tr key={p.id}>
                                 <td>{clients.find((client) => client.id === p.user_id)?.name} {clients.find((client) => client.id === p.user_id)?.surname}</td>
                                 <td>{moment(p.period).format('YYYY-MM')}</td>
-                                <td>{p.amount}</td>
-                                <td>{p.status === 'paid' ? 'Zaplacena' : 'Cekajici'}</td>
+                                <td>{p.amount} Kč</td>
+                                <td>{p.status === 'paid' ? 'Zaplacena' : 'Čekající'}</td>
                                 <td>
                                     <div>
                                         <button onClick={() => setEditingPayment(p)}>Upravit</button>

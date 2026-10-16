@@ -89,36 +89,30 @@ export default function ClientsTab(){
     return(
         <>
             <h2>Klienti</h2>
-            {!editingClient && !showAddClient && <button onClick={() => setShowAddClient(true)}>Přidat klienta</button>}
+            {!editingClient && !showAddClient && <button onClick = {() => setShowAddClient(true)}>Přidat klienta</button>}
             {showAddClient && (<section>
                 <h3>Přidat</h3>
                 <form onSubmit={handleAddClient}>
                     <div>
-                        <label>Jméno</label>
-                        <input type = 'text' name='name' required/>
+                        <label>Jméno<input type = 'text' name = 'name' required/></label>
                     </div>
                     <div>
-                        <label>Příjmení</label>
-                        <input type = 'text' name='surname' required/>
+                        <label>Příjmení<input type = 'text' name = 'surname' required/></label>
                     </div>
                     <div>
-                        <label>E-mail</label>
-                        <input type='email' name = 'email' required/>
+                        <label>E-mail<input type = 'email' name = 'email' required/></label>
                     </div>
                     <div>
-                        <label>Heslo</label>
-                        <input type="password" name="password" required minLength={6} />
+                        <label>Heslo<input type = "password" name = "password" required minLength={6} /></label>
                     </div>
                     <div>
-                        <label>Poplatek</label>
-                        <input type = 'number' name='monthly_fee' defaultValue={0} min={0} required/>
+                        <label>Poplatek<input type = 'number' name = 'monthly_fee' defaultValue={0} min={0} required/></label>
                     </div>
                     <div>
-                        <label>Tréninkový plán</label>
-                        <input type = 'url' name='personal_plan_url'/>
+                        <label>Tréninkový plán<input type = 'url' name = 'personal_plan_url'/></label>
                     </div>
-                    <button type='submit' >Přidat</button>
-                    <button type='button' onClick={() => setShowAddClient(false)}>Zrusit</button>
+                    <button type = 'submit'>Přidat</button>
+                    <button type = 'button' onClick = {() => setShowAddClient(false)}>Zrušit</button>
                 </form>
             </section>)
             }
@@ -126,36 +120,39 @@ export default function ClientsTab(){
                 <h3>Upravit</h3>
                 <form onSubmit={handleSaveClient}>
                     <div>
-                        <label>Jméno</label>
-                        <input type='text'value={editingClient.name}
-                        onChange={(e) => setEditingClient({...editingClient, name: e.target.value })} required/>
+                        <label>Jméno<input type = 'text' value = {editingClient.name}
+                            onChange = {(e) => setEditingClient({...editingClient, name: e.target.value })} required/>
+                        </label>
                     </div>
                     <div>
-                        <label>Příjmení</label>
-                        <input type='text' value={editingClient.surname}
-                        onChange={(e) => setEditingClient({...editingClient, surname: e.target.value})} required/>
+                        <label>Příjmení<input type = 'text' value = {editingClient.surname}
+                            onChange = {(e) => setEditingClient({...editingClient, surname: e.target.value})} required/>
+                        </label>
                     </div>
                     <div>
-                        <label>Poplatek</label>
-                        <input type='number' value={editingClient.monthly_fee.toString()}
-                        onChange={(e) => setEditingClient({...editingClient, monthly_fee: Number(e.target.value)})} required/>
+                        <label>Poplatek<input type = 'number'
+                            value = {editingClient.monthly_fee.toString()} onChange = {(e) => setEditingClient({...editingClient, monthly_fee: Number(e.target.value)})} required/>
+                        </label>
                     </div>
                     <div>
-                        <label>Tréninkový plán</label>
-                        <input type='url' value={editingClient.personal_plan_url ? editingClient.personal_plan_url:''}
-                        onChange={(e) => setEditingClient({...editingClient, personal_plan_url:e.target.value})}/>
+                        <label>Tréninkový plán<input type = 'url' 
+                            value = {editingClient.personal_plan_url ? editingClient.personal_plan_url:''}
+                            onChange = {(e) => setEditingClient({...editingClient, personal_plan_url:e.target.value})}/>
+                        </label>
                     </div>
                     <div>
-                        <label>Aktivní</label>
-                        <input type='radio' name ='is_active' id='active-true' checked={editingClient.is_active}
-                        onChange={() => setEditingClient({...editingClient, is_active: true})}/>
-                        <label htmlFor='active-true'>Ano</label>
-                        <input type='radio' name ='is_active' id='active-false' checked={!editingClient.is_active}
-                        onChange={() => setEditingClient({...editingClient, is_active: false})}/>
-                        <label htmlFor='active-false'>Ne</label>
+                        <fieldset>
+                            <legend>Aktivní</legend>
+                            <input type = 'radio' name = 'is_active' id = 'active-true' checked = {editingClient.is_active}
+                                onChange = {() => setEditingClient({...editingClient, is_active: true})}/>
+                            <label htmlFor = 'active-true'>Ano</label>
+                            <input type = 'radio' name = 'is_active' id = 'active-false' checked = {!editingClient.is_active}
+                                onChange = {() => setEditingClient({...editingClient, is_active: false})}/>
+                            <label htmlFor = 'active-false'>Ne</label>
+                        </fieldset>
                     </div>
-                    <button type='submit'>Ulozit</button>
-                    <button type='button' onClick={() => setEditingClient(null)}>Zrusit</button>
+                    <button type = 'submit'>Uložit</button>
+                    <button type = 'button' onClick = {() => setEditingClient(null)}>Zrušit</button>
                 </form>
                 </section>)}
             <section>
@@ -177,13 +174,13 @@ export default function ClientsTab(){
                                 <td>{c.name ?? '-'}</td>
                                 <td>{c.surname ?? '-'}</td>
                                 <td>{c.email}</td>
-                                <td>{c.monthly_fee} KČ</td>
+                                <td>{c.monthly_fee} Kč</td>
                                 <td>{c.personal_plan_url ? (<a href={c.personal_plan_url}>Otevřít</a>) : 'Nepřiřazeno'}</td>
                                 <td>{c.is_active ? 'Ano' : 'Ne'}</td>
                                 <td>
                                     <div>
-                                        <button onClick={() => {setEditingClient(c);setShowAddClient(false)}}>Upravit</button>
-                                        <button onClick={() => handleDeleteClient(c)}>Smazat</button>
+                                        <button onClick = {() => {setEditingClient(c);setShowAddClient(false)}}>Upravit</button>
+                                        <button onClick = {() => handleDeleteClient(c)}>Smazat</button>
                                     </div>
                                 </td>
                             </tr>
