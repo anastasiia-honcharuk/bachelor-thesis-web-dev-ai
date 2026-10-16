@@ -17,7 +17,7 @@ export default function Page() {
     if (error) {
       setError(error.message);
     } else {
-      const { data: profile, error } = await supabase
+      const { data: profile } = await supabase
       .from('profiles')
       .select('role')
       .eq('id', data.user.id)

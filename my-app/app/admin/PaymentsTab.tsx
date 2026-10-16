@@ -1,0 +1,159 @@
+'use client';
+import { useState, SubmitEvent, useEffect } from 'react';
+import { supabase } from '../utils/supabase';
+import type { Tables } from  '../utils/types';
+import moment from 'moment';
+
+type Client = Tables<'profiles'>;
+type Payment = Tables<'payments'>;
+
+export default function PaymentsTab(){
+    const [clients, setClients] = useState<Client[]>([]);
+    const [payments, setPayments] = useState<Payment[]>([]);
+    const [editingPayment, setEditingPayment] = useState<Payment | null>(null);
+    const [paymentMonth,setPaymentMonth] = useState(moment().format("YYYY-MM"));
+
+    async function getClients() {
+    const {data: clients, error} = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('role','client');
+    if (error) {
+        console.error(error);
+        return;
+    }
+    setClients(clients);
+    }
+
+    async function getPayments(){
+        const {data: payments, error} = await supabase
+        .from('payments')
+        .select('*')
+        if (error){
+            console.error(error)
+            return;
+        }
+        setPayments(payments);
+    }
+
+    useEffect(() => {
+    async function getData() {
+        await getClients();
+        await getPayments();
+    }
+    getData();
+    }, []);
+
+    async function handleSavePayment(e: SubmitEvent<HTMLFormElement>) {
+        e.preventDefault();
+        if (!editingPayment){
+            return;
+        }
+        const {error} = await supabase
+        .from('payments')
+        .update({
+            amount:editingPayment.amount,
+            status: editingPayment.status
+        })
+        .eq('id',editingPayment.id)
+        if (error){
+            console.error(error);
+            return;
+        }
+        setEditingPayment(null);
+        getPayments();
+
+    }
+
+    async function handleDeletePayment(p:Payment) {
+        if (!confirm(`Opravdu smazat platbu?`)) return;
+        const {error} = await supabase
+        .from('payments')
+        .delete()
+        .eq('id',p.id)
+        if (error){
+            console.error(error);
+            return;
+        }
+        getPayments();
+    }
+
+    async function generatePayments() {
+        const date = `${paymentMonth}-01`;
+        const activeClients = clients.filter((c) => c.is_active === true && c.monthly_fee > 0)
+        if (activeClients.length === 0){
+            window.alert('Žádní aktivní klienti s poplatkem');
+            return;
+        } 
+        const data = activeClients.map((c) => ({user_id: c.id, amount: c.monthly_fee, period: date}));
+        const {error, count} = await supabase
+        .from('payments')
+        .upsert(data, {onConflict: 'user_id,period', ignoreDuplicates: true, count : 'exact'})
+        if (error){
+            console.error(error);
+            return;
+        }
+        window.alert(`Vytvořeno plateb: ${count}`);
+        getPayments();
+    }
+    return(
+        <>
+            <h2>Platby</h2>
+            <section>
+                <label>Generovat platby</label>
+                <input type='month' value={paymentMonth} onChange={(e) => setPaymentMonth(e.target.value)}/>
+                <button onClick={generatePayments}>Generovat</button>
+            </section>
+            {editingPayment && (
+                <section>
+                    <h3>Upravit</h3>
+                    <form onSubmit={handleSavePayment}>
+                        <div>
+                            <label>Částka</label>
+                            <input type= 'number' value={editingPayment.amount.toString()} min = {0} 
+                            onChange={(e) => setEditingPayment({...editingPayment,amount:Number(e.target.value)})}/>
+                        </div>
+                        <div>
+                            <label htmlFor = 'status'>Stav</label>
+                            <select name = 'status' id='status' onChange={(e) => setEditingPayment({...editingPayment,status: e.target.value})} value={editingPayment.status} required>
+                                <option value = 'pending'>Cekajici</option>
+                                <option value = 'paid'>Zaplacena</option>
+                            </select>
+                        </div>
+                        <button type='submit'>Upravit</button>
+                        <button type = 'button' onClick={() => setEditingPayment(null)}>Zrusit</button>
+                    </form>
+                </section>
+            )}
+            <section>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Klient</th>
+                            <th>Měsíc</th>
+                            <th>Částka</th>
+                            <th>Stav</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {payments.map( p => (
+                            <tr key={p.id}>
+                                <td>{clients.find((client) => client.id === p.user_id)?.name} {clients.find((client) => client.id === p.user_id)?.surname}</td>
+                                <td>{moment(p.period).format('YYYY-MM')}</td>
+                                <td>{p.amount}</td>
+                                <td>{p.status === 'paid' ? 'Zaplacena' : 'Cekajici'}</td>
+                                <td>
+                                    <div>
+                                        <button onClick={() => setEditingPayment(p)}>Upravit</button>
+                                        <button onClick={() => handleDeletePayment(p)}>Smazat</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </section>
+        </>
+    )
+}

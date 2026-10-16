@@ -1,0 +1,196 @@
+'use client';
+import { useState, SubmitEvent, useEffect } from 'react';
+import { supabase } from '../utils/supabase';
+import type { Tables } from  '../utils/types';
+
+type Client = Tables<'profiles'>;
+
+export default function ClientsTab(){
+    const [clients, setClients] = useState<Client[]>([]);
+    const [editingClient,setEditingClient] = useState<Client | null>(null);
+    const [showAddClient, setShowAddClient] = useState(false);
+
+    async function getClients() {
+    const {data: clients, error} = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('role','client');
+    if (error) {
+        console.error(error);
+        return;
+    }
+    setClients(clients);
+    }
+
+    useEffect(() => {
+    async function getData() {
+        await getClients();
+    }
+    getData();
+    }, []);
+
+    async function handleSaveClient(e: SubmitEvent<HTMLFormElement>){
+    e.preventDefault();
+    if (!editingClient){
+        return;
+    }
+    const {error} = await supabase
+    .from('profiles')
+    .update({
+        name: editingClient?.name,
+        surname: editingClient?.surname,
+        monthly_fee: editingClient?.monthly_fee,
+        personal_plan_url: editingClient?.personal_plan_url,
+        is_active: editingClient?.is_active
+    })
+    .eq('id',editingClient.id)
+    if (error){
+        console.error(error);
+        return;
+    }
+    setEditingClient(null);
+    getClients();
+    }
+
+    async function handleDeleteClient(c:Client) {
+        if (!confirm(`Opravdu smazat klienta ${c.name} ${c.surname}?`)) return;
+        const token = (await supabase.auth.getSession()).data.session?.access_token;
+        const res = await fetch('/api/delete-user', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${token}` },
+            body: JSON.stringify({id: c.id})});
+        const result = await res.json();
+        if (!res.ok){
+            console.log(result.error);
+            return;
+        }
+        getClients();
+    }
+
+    async function handleAddClient(e: SubmitEvent<HTMLFormElement>) {
+        e.preventDefault()
+        const form =  e.target;
+        const formData = new FormData(form);
+        const formJson = Object.fromEntries(formData.entries());
+        const token = (await supabase.auth.getSession()).data.session?.access_token;
+        const res = await fetch('/api/create-user', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${token}` },
+            body: JSON.stringify(formJson)});
+        const result = await res.json();
+        if (!res.ok){
+            console.log(result.error);
+            return;
+        }
+        setShowAddClient(false);
+        getClients();
+    }
+
+    return(
+        <>
+            <h2>Klienti</h2>
+            {!editingClient && !showAddClient && <button onClick={() => setShowAddClient(true)}>Přidat klienta</button>}
+            {showAddClient && (<section>
+                <h3>Přidat</h3>
+                <form onSubmit={handleAddClient}>
+                    <div>
+                        <label>Jméno</label>
+                        <input type = 'text' name='name' required/>
+                    </div>
+                    <div>
+                        <label>Příjmení</label>
+                        <input type = 'text' name='surname' required/>
+                    </div>
+                    <div>
+                        <label>E-mail</label>
+                        <input type='email' name = 'email' required/>
+                    </div>
+                    <div>
+                        <label>Heslo</label>
+                        <input type="password" name="password" required minLength={6} />
+                    </div>
+                    <div>
+                        <label>Poplatek</label>
+                        <input type = 'number' name='monthly_fee' defaultValue={0} min={0} required/>
+                    </div>
+                    <div>
+                        <label>Tréninkový plán</label>
+                        <input type = 'url' name='personal_plan_url'/>
+                    </div>
+                    <button type='submit' >Přidat</button>
+                    <button type='button' onClick={() => setShowAddClient(false)}>Zrusit</button>
+                </form>
+            </section>)
+            }
+            {editingClient && (<section>
+                <h3>Upravit</h3>
+                <form onSubmit={handleSaveClient}>
+                    <div>
+                        <label>Jméno</label>
+                        <input type='text'value={editingClient.name}
+                        onChange={(e) => setEditingClient({...editingClient, name: e.target.value })} required/>
+                    </div>
+                    <div>
+                        <label>Příjmení</label>
+                        <input type='text' value={editingClient.surname}
+                        onChange={(e) => setEditingClient({...editingClient, surname: e.target.value})} required/>
+                    </div>
+                    <div>
+                        <label>Poplatek</label>
+                        <input type='number' value={editingClient.monthly_fee.toString()}
+                        onChange={(e) => setEditingClient({...editingClient, monthly_fee: Number(e.target.value)})} required/>
+                    </div>
+                    <div>
+                        <label>Tréninkový plán</label>
+                        <input type='url' value={editingClient.personal_plan_url ? editingClient.personal_plan_url:''}
+                        onChange={(e) => setEditingClient({...editingClient, personal_plan_url:e.target.value})}/>
+                    </div>
+                    <div>
+                        <label>Aktivní</label>
+                        <input type='radio' name ='is_active' id='active-true' checked={editingClient.is_active}
+                        onChange={() => setEditingClient({...editingClient, is_active: true})}/>
+                        <label htmlFor='active-true'>Ano</label>
+                        <input type='radio' name ='is_active' id='active-false' checked={!editingClient.is_active}
+                        onChange={() => setEditingClient({...editingClient, is_active: false})}/>
+                        <label htmlFor='active-false'>Ne</label>
+                    </div>
+                    <button type='submit'>Ulozit</button>
+                    <button type='button' onClick={() => setEditingClient(null)}>Zrusit</button>
+                </form>
+                </section>)}
+            <section>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Jméno</th>
+                            <th>Příjmení</th>
+                            <th>E-mail</th>
+                            <th>Poplatek</th>
+                            <th>Tréninkový plán</th>
+                            <th>Aktivní</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {clients.map( c => (
+                            <tr key = {c.id}>
+                                <td>{c.name ?? '-'}</td>
+                                <td>{c.surname ?? '-'}</td>
+                                <td>{c.email}</td>
+                                <td>{c.monthly_fee} KČ</td>
+                                <td>{c.personal_plan_url ? (<a href={c.personal_plan_url}>Otevřít</a>) : 'Nepřiřazeno'}</td>
+                                <td>{c.is_active ? 'Ano' : 'Ne'}</td>
+                                <td>
+                                    <div>
+                                        <button onClick={() => {setEditingClient(c);setShowAddClient(false)}}>Upravit</button>
+                                        <button onClick={() => handleDeleteClient(c)}>Smazat</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </section>
+            </>
+    )
+}
