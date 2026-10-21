@@ -15,7 +15,7 @@ export async function POST(request:Request) {
         email_confirm: true
     });
     if (error) {
-        return Response.json({message: error.message},{status:400});
+    return Response.json({ error: error.message }, { status: 400 });
     }
     const {error: profileError} = await supabaseAdmin
     .from('profiles')
@@ -25,7 +25,7 @@ export async function POST(request:Request) {
     })
     .eq('id',data.user.id);
     if (profileError) {
-        return Response.json({message: profileError.message},{status:500});
+        return Response.json({ error: profileError.message }, { status: 500 });
     }
     return Response.json({ ok: true });
 }

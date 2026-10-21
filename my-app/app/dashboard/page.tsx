@@ -113,6 +113,24 @@ export default function Dashboard() {
     await getPrs(editingPrs.user_id);
     setEditingPrs(null);
   }
+  async function handleCheckout(p:Payment) {
+    const token = (await supabase.auth.getSession()).data.session?.access_token;
+    const res = await fetch('/api/checkout', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${token}` },
+            body: JSON.stringify({
+              id: p.id,
+              full_name:`${client?.name} ${client?.surname}`
+            })});
+    const result = await res.json();
+    if (!res.ok){
+        console.log(result.error);
+        return;
+    }
+    if (result.url) {
+      window.location.assign(result.url);
+    }
+  }
 
   return (
     <main>
@@ -221,10 +239,10 @@ export default function Dashboard() {
           </thead>
           <tbody>
             {payments.map((p) => (<tr key={p.id}>
-              <td>{p.period}</td>
+              <td>{moment(p.period).format('MM-YYYY')}</td>
               <td>{p.amount} Kč</td>
               <td>{p.status === 'paid' ? 'Zaplacena' : 'Čekající'}</td>
-              <td>{p.status === 'pending' && (<button>Zaplatit</button>)}</td>
+              <td>{p.status === 'pending' && (<button onClick={() => handleCheckout(p)}>Zaplatit</button>)}</td>
             </tr>))}
           </tbody>
         </table>
