@@ -14,7 +14,11 @@ export default function ClientsTab(){
     const {data: clients, error} = await supabase
     .from('profiles')
     .select('*')
-    .eq('role','client');
+    .eq('role','client')
+    .order('is_active', {ascending: false})
+    .order('surname', {ascending: true})
+    .order('name', {ascending: true});
+    
     if (error) {
         console.error(error);
         return;
@@ -49,7 +53,7 @@ export default function ClientsTab(){
         return;
     }
     setEditingClient(null);
-    getClients();
+    await getClients();
     }
 
     async function handleDeleteClient(c:Client) {
@@ -64,7 +68,7 @@ export default function ClientsTab(){
             console.log(result.error);
             return;
         }
-        getClients();
+        await getClients();
     }
 
     async function handleAddClient(e: SubmitEvent<HTMLFormElement>) {
@@ -83,7 +87,7 @@ export default function ClientsTab(){
             return;
         }
         setShowAddClient(false);
-        getClients();
+        await getClients();
     }
 
     return(

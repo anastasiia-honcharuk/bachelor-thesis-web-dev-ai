@@ -1,6 +1,6 @@
 "use client";
 import { supabase } from "../utils/supabase";
-import React, { useState, SubmitEvent } from 'react';
+import React, { useState, SubmitEvent , useEffect } from 'react';
 import { useRouter } from 'next/navigation'
 
 export default function Page() {
@@ -9,6 +9,21 @@ export default function Page() {
   const [password,setPassword] = useState('');
   const [error,setError] = useState('');
   const [loading,setLoading] = useState(false);
+
+  useEffect(() => {
+        async function getUser() {
+            const { data: { user } } = await supabase.auth.getUser()
+            if (!user){return;}
+            const {data: profile} = await supabase
+            .from('profiles')
+            .select('role')
+            .eq('id',user.id)
+            .single()
+            router.push(profile?.role === 'admin' ? '/admin' : '/dashboard')
+        }
+        getUser();
+        }, [router]);
+
   async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);

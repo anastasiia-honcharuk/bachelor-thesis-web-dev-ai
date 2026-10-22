@@ -33,6 +33,8 @@ export default function Dashboard() {
     const {data, error} = await supabase
         .from('competitions')
         .select('*')
+        .gte('date', moment().format('YYYY-MM-DD'))
+        .order('date',{ascending: true});
     if (error) {
         console.error(error);
         return;
@@ -83,11 +85,11 @@ export default function Dashboard() {
             return;
         }
         async function getData(id:string) {
-          getComps();
-          getPrs(id);
-          getPayments(id);}
+          await getComps();
+          await getPrs(id);
+          await getPayments(id);}
         setClient(profile);
-        getData(user.id)
+        await getData(user.id);
       }   
       checkAuth();
   }, [router]);
@@ -206,7 +208,7 @@ export default function Dashboard() {
         <button onClick={() => setEditingPrs(prs)}>Upravit</button>
       </section>)}
       <section>
-        <h2>Závody</h2>
+        <h2>Nadcházející závody</h2>
         <table>
           <thead>
             <tr>
@@ -219,7 +221,7 @@ export default function Dashboard() {
           <tbody>
             {competitions.map((c) => (<tr key = {c.id}>
               <td>{c.name}</td>
-              <td>{c.date}</td>
+              <td>{moment(c.date).format('D.M.YYYY')}</td>
               <td>{c.location}</td>
               <td>{countdownDays(moment(c.date).diff(moment().startOf('day'), 'days'))}</td>
             </tr>))}
@@ -239,9 +241,9 @@ export default function Dashboard() {
           </thead>
           <tbody>
             {payments.map((p) => (<tr key={p.id}>
-              <td>{moment(p.period).format('MM-YYYY')}</td>
+              <td>{moment(p.period).format('MM/YYYY')}</td>
               <td>{p.amount} Kč</td>
-              <td>{p.status === 'paid' ? 'Zaplacena' : 'Čekající'}</td>
+              <td>{p.status === 'paid' ? `Zaplacena dne ${moment(p.paid_at).format('D.M.YYYY')}` : 'Čekající'}</td>
               <td>{p.status === 'pending' && (<button onClick={() => handleCheckout(p)}>Zaplatit</button>)}</td>
             </tr>))}
           </tbody>

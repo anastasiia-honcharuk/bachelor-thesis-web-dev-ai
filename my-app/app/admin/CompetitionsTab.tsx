@@ -2,6 +2,7 @@
 import { useState, SubmitEvent, useEffect } from 'react';
 import { supabase } from '../utils/supabase';
 import type { Tables } from  '../utils/types';
+import moment from 'moment';
 
 type Competition = Tables<'competitions'>;
 
@@ -14,6 +15,8 @@ export default function CompetitionsTab(){
         const {data: competitions, error} = await supabase
         .from('competitions')
         .select('*')
+        .gte('date', moment().format('YYYY-MM-DD'))
+        .order('date')
         if (error) {
             console.error(error);
             return;
@@ -59,7 +62,7 @@ export default function CompetitionsTab(){
             console.error(error);
             return;
         }
-        getCompetitions()
+        await getCompetitions()
     }
 
     async function handleAddComp(e: SubmitEvent<HTMLFormElement>){
@@ -77,11 +80,11 @@ export default function CompetitionsTab(){
             return;
         }
         setShowAddComp(false);
-        getCompetitions();
+        await getCompetitions();
     }
     return(
     <>
-        <h2>Závody</h2>
+        <h2>Nadcházející závody</h2>
         {!editingComp && !showAddComp && <button onClick = {() => setShowAddComp(true)}>Přidat závod</button>}
         {showAddComp && <section>
             <h3>Přidat</h3>
@@ -135,7 +138,7 @@ export default function CompetitionsTab(){
                     {competitions.map( c => (
                         <tr key={c.id}>
                             <td>{c.name}</td>
-                            <td>{c.date}</td>
+                            <td>{moment(c.date).format('D.M.YYYY')}</td>
                             <td>{c.location}</td>
                             <td>
                                 <div>

@@ -29,6 +29,7 @@ export default function PaymentsTab(){
         const {data: payments, error} = await supabase
         .from('payments')
         .select('*')
+        .order('period', {ascending: false})
         if (error){
             console.error(error)
             return;
@@ -61,7 +62,7 @@ export default function PaymentsTab(){
             return;
         }
         setEditingPayment(null);
-        getPayments();
+        await getPayments();
 
     }
 
@@ -75,7 +76,7 @@ export default function PaymentsTab(){
             console.error(error);
             return;
         }
-        getPayments();
+        await getPayments();
     }
 
     async function generatePayments() {
@@ -94,7 +95,7 @@ export default function PaymentsTab(){
             return;
         }
         window.alert(`Vytvořeno plateb: ${count}`);
-        getPayments();
+        await getPayments();
     }
     return(
         <>
@@ -141,9 +142,9 @@ export default function PaymentsTab(){
                         {payments.map( p => (
                             <tr key={p.id}>
                                 <td>{clients.find((client) => client.id === p.user_id)?.name} {clients.find((client) => client.id === p.user_id)?.surname}</td>
-                                <td>{moment(p.period).format('YYYY-MM')}</td>
+                                <td>{moment(p.period).format('MM/YYYY')}</td>
                                 <td>{p.amount} Kč</td>
-                                <td>{p.status === 'paid' ? 'Zaplacena' : 'Čekající'}</td>
+                                <td>{p.status === 'paid' ? `Zaplacena dne ${moment(p.paid_at).format('D.M.YYYY')}` : 'Čekající'}</td>
                                 <td>
                                     <div>
                                         <button onClick={() => setEditingPayment(p)}>Upravit</button>
