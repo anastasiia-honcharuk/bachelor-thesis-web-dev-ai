@@ -86,7 +86,7 @@ export default function CompetitionsTab(){
     <>
         <h2>Nadcházející závody</h2>
         {!editingComp && !showAddComp && <button onClick = {() => setShowAddComp(true)}>Přidat závod</button>}
-        {showAddComp && <section>
+        {showAddComp && <section className='narrow'>
             <h3>Přidat</h3>
             <form onSubmit={handleAddComp}>
                 <div>
@@ -98,11 +98,13 @@ export default function CompetitionsTab(){
                 <div>
                     <label>Místo<input type = 'text' name = 'location'/></label>
                 </div>
-                <button type = 'submit'>Přidat</button>
-                <button type = 'button' onClick = {() => setShowAddComp(false)}>Zrušit</button>
+                <div className='actions'>
+                    <button type = 'submit'>Přidat</button>
+                    <button type = 'button' onClick = {() => setShowAddComp(false)}>Zrušit</button>
+                </div>
             </form>
             </section>}
-        {editingComp && (<section>
+        {editingComp && (<section className='narrow'>
             <h3>Upravit</h3>
             <form onSubmit={handleSaveComp}>
                 <div>
@@ -120,8 +122,10 @@ export default function CompetitionsTab(){
                         onChange = {(e) => setEditingComp({...editingComp,location:e.target.value})}/>
                     </label>
                 </div>
-                <button type = 'submit'>Uložit</button>
-                <button type = 'button' onClick={() => setEditingComp(null)}>Zrušit</button>
+                <div className='actions'>
+                    <button type = 'submit'>Uložit</button>
+                    <button type = 'button' onClick={() => setEditingComp(null)}>Zrušit</button>
+                </div>
             </form>
         </section>)}
         <section>
@@ -141,7 +145,7 @@ export default function CompetitionsTab(){
                             <td>{moment(c.date).format('D.M.YYYY')}</td>
                             <td>{c.location}</td>
                             <td>
-                                <div>
+                                <div className='actions'>
                                     <button onClick = {() => {setEditingComp(c); setShowAddComp(false)}}>Upravit</button>
                                     <button onClick = {() => handleDeleteComp(c)}>Smazat</button>
                                 </div>

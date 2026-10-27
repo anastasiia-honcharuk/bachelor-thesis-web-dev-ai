@@ -94,7 +94,7 @@ export default function ClientsTab(){
         <>
             <h2>Klienti</h2>
             {!editingClient && !showAddClient && <button onClick = {() => setShowAddClient(true)}>Přidat klienta</button>}
-            {showAddClient && (<section>
+            {showAddClient && (<section className='narrow'>
                 <h3>Přidat</h3>
                 <form onSubmit={handleAddClient}>
                     <div>
@@ -115,12 +115,14 @@ export default function ClientsTab(){
                     <div>
                         <label>Tréninkový plán<input type = 'url' name = 'personal_plan_url'/></label>
                     </div>
-                    <button type = 'submit'>Přidat</button>
-                    <button type = 'button' onClick = {() => setShowAddClient(false)}>Zrušit</button>
+                    <div className='actions'>
+                        <button type = 'submit'>Přidat</button>
+                        <button type = 'button' onClick = {() => setShowAddClient(false)}>Zrušit</button>
+                    </div>
                 </form>
             </section>)
             }
-            {editingClient && (<section>
+            {editingClient && (<section className='narrow'>
                 <h3>Upravit</h3>
                 <form onSubmit={handleSaveClient}>
                     <div>
@@ -155,8 +157,10 @@ export default function ClientsTab(){
                             <label htmlFor = 'active-false'>Ne</label>
                         </fieldset>
                     </div>
-                    <button type = 'submit'>Uložit</button>
-                    <button type = 'button' onClick = {() => setEditingClient(null)}>Zrušit</button>
+                    <div className='actions'>
+                        <button type = 'submit'>Uložit</button>
+                        <button type = 'button' onClick = {() => setEditingClient(null)}>Zrušit</button>
+                    </div>
                 </form>
                 </section>)}
             <section>
@@ -182,7 +186,7 @@ export default function ClientsTab(){
                                 <td>{c.personal_plan_url ? (<a href={c.personal_plan_url}>Otevřít</a>) : 'Nepřiřazeno'}</td>
                                 <td>{c.is_active ? 'Ano' : 'Ne'}</td>
                                 <td>
-                                    <div>
+                                    <div className='actions'>
                                         <button onClick = {() => {setEditingClient(c);setShowAddClient(false)}}>Upravit</button>
                                         <button onClick = {() => handleDeleteClient(c)}>Smazat</button>
                                     </div>

@@ -29,23 +29,23 @@ export default function AdminPage() {
         checkAuth();
     }, [router]);
 
-    function handleLogout() {
-        supabase.auth.signOut();
+    async function handleLogout() {
+        await supabase.auth.signOut();
         router.push('/login');
     }
     function handleTabChange(t: string) {
         setActiveTab(t);
     }
     return (
-    <main>
+    <main className='admin'>
         <header>
             <h1>Admin Panel</h1>
             <button onClick={handleLogout}>Odhlásit se</button>
         </header>
         <nav>
-            <button onClick={() => {handleTabChange('clients')}}>Klienti</button>
-            <button onClick={() => {handleTabChange('competitions')}}>Závody</button>
-            <button onClick={() => {handleTabChange('payments')}}>Platby</button>
+            <button className={activeTab === 'clients' ? 'active' : ''} onClick={() => {handleTabChange('clients')}}>Klienti</button>
+            <button className={activeTab === 'competitions' ? 'active' : ''} onClick={() => {handleTabChange('competitions')}}>Závody</button>
+            <button className={activeTab === 'payments' ? 'active' : ''} onClick={() => {handleTabChange('payments')}}>Platby</button>
         </nav>
         {activeTab === 'clients' && <ClientsTab/>}
         {activeTab === 'competitions' && <CompetitionsTab/>}        

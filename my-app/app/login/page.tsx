@@ -42,16 +42,18 @@ export default function Page() {
     setLoading(false);
   }
   return (
-    <main>
-      <h1>Přihlášení</h1>
+    <main className="login">
       <form onSubmit = {handleSubmit}>
+        <h1>Přihlášení</h1>
         <div>
-          <label>E-mail:</label>
-          <input type = "email" placeholder = "vas@email.cz" onChange={(e) => (setEmail(e.target.value))}/>
+          <label>E-mail
+            <input type = "email" required placeholder = "vas@email.cz" onChange={(e) => (setEmail(e.target.value))}/>
+          </label>
         </div>
         <div>
-          <label>Heslo:</label>
-          <input type = "password" placeholder = "Zadejte heslo" onChange={(e) => (setPassword(e.target.value))}/>
+          <label>Heslo
+            <input type = "password" required placeholder = "Zadejte heslo" onChange={(e) => (setPassword(e.target.value))}/>
+          </label>
         </div>
         <button type = "submit" disabled={loading}>Přihlásit se</button>
         {loading && <p>Načítání...</p>}

@@ -60,6 +60,7 @@ export default function Dashboard() {
         .from('payments')
         .select('*')
         .eq('user_id', id)
+        .order('period', {ascending: false})
     if (error) {
             console.error(error);
             return;
@@ -135,11 +136,12 @@ export default function Dashboard() {
   }
 
   return (
-    <main>
+    <main className='dashboard'>
       <header>
         <h1>Dashboard</h1>
         <button onClick={handleLogout}>Odhlásit se</button>
       </header>
+      <div className="row">
       <section>
         <h2>Profil</h2>
         <p>Jméno: {client?.name} {client?.surname}</p>
@@ -207,6 +209,7 @@ export default function Dashboard() {
         </table>
         <button onClick={() => setEditingPrs(prs)}>Upravit</button>
       </section>)}
+      </div>
       <section>
         <h2>Nadcházející závody</h2>
         <table>
@@ -230,7 +233,7 @@ export default function Dashboard() {
       </section>
       <section>
         <h2>Platby</h2>
-        <table>
+        <table className='payments'>
           <thead>
             <tr>
               <th>Měsíc</th>
@@ -243,7 +246,7 @@ export default function Dashboard() {
             {payments.map((p) => (<tr key={p.id}>
               <td>{moment(p.period).format('MM/YYYY')}</td>
               <td>{p.amount} Kč</td>
-              <td>{p.status === 'paid' ? `Zaplacena dne ${moment(p.paid_at).format('D.M.YYYY')}` : 'Čekající'}</td>
+              <td>{p.status === 'paid' ? <span className="badge green">Zaplacena</span> : <span className="badge red">Čekající</span>}</td>
               <td>{p.status === 'pending' && (<button onClick={() => handleCheckout(p)}>Zaplatit</button>)}</td>
             </tr>))}
           </tbody>

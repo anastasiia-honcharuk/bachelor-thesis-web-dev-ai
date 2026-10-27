@@ -1,0 +1,248 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    color: #f2f2f2;
+    background-image: url("/bg.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    font-size: 14px;
+    letter-spacing: 1px;
+    line-height: 1.5;
+}
+
+.login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login form {
+    padding: 50px 80px;
+    background: #2424249c;
+    backdrop-filter: blur(5px);
+    border: 1px solid #545454;
+    border-radius: 10px;
+}
+
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+input {
+    padding: 10px 24px;
+    color: #f2f2f2;
+    background: #303030;
+    border: 1px solid #545454;
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+.login h1 {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.login button {
+    display: block;
+    margin-top: 50px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px;
+    font-family: inherit;
+    color: #131313;
+    background: #f2f2f2;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover{
+    color: #f2f2f2;
+    background: #757575e6;
+}
+
+button {
+    padding: 6px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #131313;
+    background: #f2f2f2;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.dashboard, .admin{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+}
+
+.dashboard h1 {
+    font-size: 32px;
+}
+
+.dashboard form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+}
+
+.dashboard .row {
+    display: flex;
+    gap: 20px;
+}
+
+.dashboard .row > section {
+    flex: 1;
+}
+
+section {
+    background: #2424249c;
+    backdrop-filter: blur(8px);
+    border: 1px solid #545454;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+h2, h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.dashboard p {
+    margin-bottom: 12px;
+}
+
+.dashboard a {
+    color: #ff2d2d;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dashboard section > button {
+    display: block;
+    margin: 20px auto 0;
+}
+
+th {
+    text-align: left;
+    padding: 8px;
+    color: #ff2d2d;
+    border-bottom: 2px solid #ff2d2d;
+}
+
+td {
+    padding: 6px;
+    padding-top: 10px;
+}
+
+.payments tbody tr:hover {
+    background: #42424248;
+}
+
+.admin a{
+    color: #f2f2f2;
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+    gap:20px;
+    margin-bottom: 20px;
+}
+
+
+
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+.actions > button{
+    padding: 6px;
+}
+
+.narrow {
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.generatePayments button {
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.admin select {
+    padding: 4px;
+    margin-bottom: 20px;
+    width: 100px;
+}
+
+.admin form label {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 12px;
+    color: #fff;
+    border-radius: 6px;
+}
+
+.red {
+    background-color: #84070766;
+    border: 2px solid #bb2323;
+}
+
+.green{
+    background-color: #099d2266;
+    border: 2px solid #19c730;
+}
+
+.admin fieldset label {
+    display: inline;
+}
+
+.admin fieldset {
+    margin-bottom: 20px;
+}
+
+.admin input[type="radio"] {
+    width: auto;
+    margin: 20px 10px;
+    padding-bottom: 20px;
+}
+
+.active {
+    color: #fdfcfc;
+    background-color: #ff2d2d;
+}
