@@ -129,7 +129,7 @@ export default function CompetitionsTab(){
             </form>
         </section>)}
         <section>
-            <table>
+            <table className='desktop'>
                 <thead>
                     <tr>
                         <th>Název</th>
@@ -155,6 +155,20 @@ export default function CompetitionsTab(){
                     )}
                 </tbody>
             </table>
+            <div className='mobile'>
+                {competitions.map((c) => (
+                    <div key = {c.id} className='card'>
+                        <span>{c.name}</span>
+                        <div className='card-row small'>
+                            <span>{moment(c.date).format('D.M.YYYY')}</span>
+                            <span>{c.location}</span>
+                        </div>
+                        <div className='actions'>
+                            <button onClick = {() => {setEditingComp(c); setShowAddComp(false)}}>Upravit</button>
+                            <button onClick = {() => handleDeleteComp(c)}>Smazat</button>
+                        </div>
+                    </div>))}
+            </div>
             </section>
     </>
     )}

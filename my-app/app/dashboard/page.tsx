@@ -187,8 +187,10 @@ export default function Dashboard() {
               onChange={(e) => setEditingPrs({...editingPrs, deadlift_rpe: e.target.value === '' ? null : Number(e.target.value)})}/>
             </label>
           </div>
-          <button type='submit'>Uložit</button>
-          <button type='button' onClick={() => setEditingPrs(null)}>Zrušit</button>
+          <div className="actions">
+            <button type='submit'>Uložit</button>
+            <button type='button' onClick={() => setEditingPrs(null)}>Zrušit</button>
+          </div>
         </form>
       </section>) : (
       <section>
@@ -212,7 +214,7 @@ export default function Dashboard() {
       </div>
       <section>
         <h2>Nadcházející závody</h2>
-        <table>
+        <table className='desktop'>
           <thead>
             <tr>
               <th>Název</th>
@@ -230,10 +232,20 @@ export default function Dashboard() {
             </tr>))}
           </tbody>
         </table>
+        <div className='mobile'>
+          {competitions.map((c) => (<div key = {c.id} className='card'>
+              <span>{c.name}</span>
+              <div className='card-row small'>
+              <span>{moment(c.date).format('D.M.YYYY')}</span>
+              <span>{c.location}</span>
+              </div>
+              <span className='red-text'>{countdownDays(moment(c.date).diff(moment().startOf('day'), 'days'))}</span>
+            </div>))}
+        </div>
       </section>
       <section>
         <h2>Platby</h2>
-        <table className='payments'>
+        <table className='payments desktop'>
           <thead>
             <tr>
               <th>Měsíc</th>
@@ -251,6 +263,18 @@ export default function Dashboard() {
             </tr>))}
           </tbody>
         </table>
+        <div className='mobile'>
+          {payments.map((p) => (<div key={p.id} className='card'>
+            <div className="card-row">
+              <span>{moment(p.period).format('MM/YYYY')}</span>
+              <span>{p.amount} Kč</span>
+            </div>
+            <div className="card-row">
+              {p.status === 'paid' ? <span className="badge green">Zaplacena</span> : <span className="badge red">Čekající</span>}
+              {p.status === 'pending' && (<button onClick={() => handleCheckout(p)}>Zaplatit</button>)}
+            </div>
+          </div>))}
+        </div>
       </section>
     </main>
   );

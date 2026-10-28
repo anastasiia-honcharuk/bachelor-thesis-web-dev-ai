@@ -164,7 +164,7 @@ export default function ClientsTab(){
                 </form>
                 </section>)}
             <section>
-                <table>
+                <table className='desktop'>
                     <thead>
                         <tr>
                             <th>Jméno</th>
@@ -179,8 +179,8 @@ export default function ClientsTab(){
                     <tbody>
                         {clients.map( c => (
                             <tr key = {c.id}>
-                                <td>{c.name ?? '-'}</td>
-                                <td>{c.surname ?? '-'}</td>
+                                <td>{c.name}</td>
+                                <td>{c.surname}</td>
                                 <td>{c.email}</td>
                                 <td>{c.monthly_fee} Kč</td>
                                 <td>{c.personal_plan_url ? (<a href={c.personal_plan_url}>Otevřít</a>) : 'Nepřiřazeno'}</td>
@@ -195,6 +195,22 @@ export default function ClientsTab(){
                         ))}
                     </tbody>
                 </table>
+                <div className='mobile'>
+                    {clients.map( c => (
+                            <div key = {c.id} className='card'>
+                                <span>{c.name} {c.surname}</span>
+                                <div className="card-row small">
+                                    <span>{c.email}</span>
+                                    <span>{c.monthly_fee} Kč</span>
+                                </div>
+                                {c?.personal_plan_url && <a href = {c.personal_plan_url} target = "_blank">Tréninkový plán</a>}
+                                <div className='actions'>
+                                    <button onClick = {() => {setEditingClient(c);setShowAddClient(false)}}>Upravit</button>
+                                    <button onClick = {() => handleDeleteClient(c)}>Smazat</button>
+                                </div>
+                            </div>
+                        ))}
+                </div>
             </section>
             </>
     )

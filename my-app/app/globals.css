@@ -96,7 +96,7 @@ header {
     padding-bottom: 20px;
 }
 
-.dashboard h1 {
+h1 {
     font-size: 32px;
 }
 
@@ -133,8 +133,7 @@ h2, h3 {
 .dashboard p {
     margin-bottom: 12px;
 }
-
-.dashboard a {
+a {
     color: #ff2d2d;
 }
 
@@ -245,4 +244,86 @@ nav {
 .active {
     color: #fdfcfc;
     background-color: #ff2d2d;
+}
+
+.mobile {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .mobile{
+        display: block;
+    }
+    .desktop{
+        display: none;
+    }
+    body{
+        background: #171717;
+        font-size: 12px;
+    }
+    .login form {
+        padding: 40px;
+        background: #2424249c;
+    }
+    .dashboard .row {
+        display: block;
+    }
+    .dashboard form {
+        grid-template-columns: 1fr;
+    }
+    .dashboard form input {
+        width: 100%;
+    }
+    h1 {
+        font-size: 20px;
+    }
+    button{
+        font-size: 12px;
+    }
+    .admin a {
+        color: #ff2d2d;
+    }
+    input {
+        min-width: 100px;
+        padding: 5px 10px;
+        color: #f2f2f2;
+    }
+    section {
+        background: #202020;
+        border: none;
+        border-radius: 10px;
+        padding: 10px;
+    }
+    .generatePayments {
+        text-align: center;
+    }
+}
+
+.card{
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    margin-bottom: 10px;
+    background: #3030309c;
+    border-radius: 10px;
+}
+
+.card-row{
+    padding: 10px  0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.small{
+    color: #90aab6;
+    font-size: smaller;
+}
+
+.red-text{
+    color: #ff2d2d;
+}
+
+.card > a{
+    margin-bottom: 10px;
 }

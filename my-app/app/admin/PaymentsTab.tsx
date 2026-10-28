@@ -132,7 +132,7 @@ export default function PaymentsTab(){
                 </section>
             )}
             <section>
-                <table className='payments'>
+                <table className='payments desktop'>
                     <thead>
                         <tr>
                             <th>Klient</th>
@@ -159,6 +159,24 @@ export default function PaymentsTab(){
                         ))}
                     </tbody>
                 </table>
+                <div className='mobile'>
+                    {payments.map( p => (
+                            <div key={p.id} className='card'>
+                                <div className="card-row">
+                                    <span>{clients.find((client) => client.id === p.user_id)?.name} {clients.find((client) => client.id === p.user_id)?.surname}</span>
+                                    {p.status === 'paid' ? <span className="badge green">Zaplacena</span> : <span className="badge red">Čekající</span>}
+                                </div>
+                                <div className="card-row small">
+                                    <span>{moment(p.period).format('MM/YYYY')}</span>
+                                    <span>{p.amount} Kč</span>
+                                </div>
+                                <div className='actions'>
+                                        <button onClick={() => setEditingPayment(p)}>Upravit</button>
+                                        <button onClick={() => handleDeletePayment(p)}>Smazat</button>
+                                </div>
+                            </div>
+                        ))}
+                </div>
             </section>
         </>
     )
