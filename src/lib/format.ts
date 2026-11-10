@@ -29,6 +29,21 @@ export function formatMonth(isoDate: string): string {
   return monthFormatter.format(new Date(`${isoDate}T00:00:00Z`));
 }
 
+// Days left until a competition, with the correct Czech plural:
+// 0 → "Dnes", 1 → "1 den", 2–4 → "3 dny", 5 and more → "12 dní"
+export function formatDaysRemaining(days: number): string {
+  if (days === 0) {
+    return "Dnes";
+  }
+  if (days === 1) {
+    return "1 den";
+  }
+  if (days <= 4) {
+    return `${days} dny`;
+  }
+  return `${days} dní`;
+}
+
 // Timestamp (e.g. when a payment was paid) → "20. 11. 2026" in Czech time
 const timestampDateFormatter = new Intl.DateTimeFormat("cs-CZ", { timeZone: "Europe/Prague" });
 
