@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// The "Platby" (payments) tab is added in the step that creates that page.
 const tabs = [
   { href: "/admin/clients", label: "Klienti" },
   { href: "/admin/competitions", label: "Závody" },
+  { href: "/admin/payments", label: "Platby" },
 ];
 
 export default function AdminTabs() {

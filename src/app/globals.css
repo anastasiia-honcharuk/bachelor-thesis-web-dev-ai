@@ -12,6 +12,7 @@
   --color-button-hover: #c9332a;
   --color-input-background: rgba(0, 0, 0, 0.45);
   --color-success: #8fbf6a;
+  --color-warning: #e0a93c;
 
   --font-heading: var(--font-oswald), "Arial Narrow", sans-serif;
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -154,7 +155,8 @@ a:hover {
   font-size: 0.9rem;
 }
 
-.field input {
+.field input,
+.field select {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--color-border);
@@ -164,13 +166,42 @@ a:hover {
   font-size: 1rem; /* 16px keeps iOS Safari from zooming in on focus */
 }
 
-.field input:focus {
+.field input:focus,
+.field select:focus {
   outline: 2px solid var(--color-accent);
   outline-offset: 1px;
 }
 
 .form-error {
   color: var(--color-accent-hover);
+}
+
+.form-success {
+  color: var(--color-success);
+}
+
+/* Input and button on one line (wraps under each other on narrow screens) */
+.inline-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.inline-form-row .field {
+  flex: 1 1 200px;
+}
+
+/* Read-only "label: value" list, e.g. client and month on the payment page */
+.details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin-bottom: 20px;
+}
+
+.details dt {
+  color: var(--color-text-muted);
 }
 
 .field p {
@@ -328,6 +359,11 @@ a:hover {
 .badge-success {
   border-color: var(--color-success);
   color: var(--color-success);
+}
+
+.badge-warning {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
 }
 
 /* Hidden on screen but still read by screen readers */
