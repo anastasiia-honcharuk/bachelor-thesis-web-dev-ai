@@ -249,6 +249,11 @@ a:hover {
   border-top: 1px solid var(--color-border);
 }
 
+/* "Platba se zpracovává…" / "Platba proběhla úspěšně" above the payments table */
+.payment-message {
+  margin-bottom: 12px;
+}
+
 .personal-record h3 {
   font-family: var(--font-heading);
   font-size: 1.1rem;

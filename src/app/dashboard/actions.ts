@@ -1,8 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createStripeClient } from "@/lib/stripe";
+import { formatMonth } from "@/lib/format";
 import { lifts, type Lift } from "@/lib/personalRecords";
 
 // What the client typed into one lift's form
@@ -70,4 +73,66 @@ export async function savePersonalRecord(
 
   revalidatePath("/dashboard");
   return { error: null, saved: true, values };
+}
+
+export type StartCheckoutState = {
+  error: string | null;
+};
+
+// Sends the client to Stripe's payment page for one of their unpaid payments.
+// The payment is marked as paid later by the Stripe webhook (app/api/stripe/webhook/route.ts),
+// not here, because only the webhook knows that the money really arrived.
+export async function startCheckout(paymentId: string): Promise<StartCheckoutState> {
+  const profile = await requireRole("client");
+
+  // The payment id comes from the browser, so check that it is this client's unpaid payment
+  const supabase = await createSupabaseServerClient();
+  const { data: payment } = await supabase
+    .from("payments")
+    .select("id, period, amount, status")
+    .eq("id", paymentId)
+    .eq("client_id", profile.id)
+    .single();
+
+  if (!payment) {
+    return { error: "Platba nebyla nalezena." };
+  }
+  if (payment.status === "paid") {
+    return { error: "Tato platba už je zaplacená." };
+  }
+
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  let checkoutUrl: string | null = null;
+
+  try {
+    const stripe = createStripeClient();
+    const session = await stripe.checkout.sessions.create({
+      mode: "payment",
+      customer_email: profile.email,
+      line_items: [
+        {
+          quantity: 1,
+          price_data: {
+            currency: "czk",
+            unit_amount: payment.amount * 100, // Stripe counts in haléře (1 Kč = 100)
+            product_data: { name: `Trenérský poplatek – ${formatMonth(payment.period)}` },
+          },
+        },
+      ],
+      // The webhook reads this to know which payment to mark as paid
+      metadata: { payment_id: payment.id },
+      success_url: `${siteUrl}/dashboard?payment=${payment.id}`,
+      cancel_url: `${siteUrl}/dashboard`,
+    });
+    checkoutUrl = session.url;
+  } catch {
+    return { error: "Platbu se nepodařilo zahájit. Zkuste to prosím znovu." };
+  }
+
+  if (!checkoutUrl) {
+    return { error: "Platbu se nepodařilo zahájit. Zkuste to prosím znovu." };
+  }
+
+  // redirect() works by throwing, so it must stay outside the try/catch above
+  redirect(checkoutUrl);
 }

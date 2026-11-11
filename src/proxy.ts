@@ -41,6 +41,9 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next.js internals and static images (e.g. the background photo).
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  // Skip Next.js internals, static images (e.g. the background photo)
+  // and the Stripe webhook (Stripe is never logged in, so it must not be sent to /login).
+  matcher: [
+    "/((?!_next/static|_next/image|favicon.ico|api/stripe/webhook|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+  ],
 };

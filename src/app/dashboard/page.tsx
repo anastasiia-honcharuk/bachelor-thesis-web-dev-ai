@@ -5,6 +5,7 @@ import { formatCzk, formatDate, formatDaysRemaining, formatMonth } from "@/lib/f
 import { paymentStatusLabels, type PaymentStatus } from "@/lib/payments";
 import { lifts, type PersonalRecord } from "@/lib/personalRecords";
 import PersonalRecordForm from "./PersonalRecordForm";
+import PayButton from "./PayButton";
 
 type UpcomingCompetition = {
   id: string;
@@ -20,8 +21,11 @@ type ClientPayment = {
   status: PaymentStatus;
 };
 
-export default async function DashboardPage() {
+export default async function DashboardPage({ searchParams }: PageProps<"/dashboard">) {
   const profile = await requireRole("client");
+
+  // After paying, Stripe sends the client back to /dashboard?payment=<payment id>
+  const { payment: returnedFromStripePaymentId } = await searchParams;
   const today = getTodayInPrague();
 
   const supabase = await createSupabaseServerClient();
@@ -46,6 +50,9 @@ export default async function DashboardPage() {
   const personalRecords: PersonalRecord[] = personalRecordsData ?? [];
   const upcomingCompetitions: UpcomingCompetition[] = competitionsData ?? [];
   const payments: ClientPayment[] = paymentsData ?? [];
+
+  // The payment the client has just paid on Stripe (undefined on a normal visit)
+  const justPaidPayment = payments.find((payment) => payment.id === returnedFromStripePaymentId);
 
   return (
     <>
@@ -112,6 +119,19 @@ export default async function DashboardPage() {
 
       <section className="panel dashboard-section">
         <h2>Platby</h2>
+
+        {/* The webhook usually marks the payment as paid within seconds, but it can arrive after the client is back */}
+        {justPaidPayment?.status === "unpaid" && (
+          <p className="muted payment-message" role="status">
+            Platba se zpracovává… Obnovte stránku za chvíli.
+          </p>
+        )}
+        {justPaidPayment?.status === "paid" && (
+          <p className="form-success payment-message" role="status">
+            Děkujeme, platba proběhla úspěšně.
+          </p>
+        )}
+
         {payments.length === 0 ? (
           <p className="muted">Zatím nemáte žádné platby.</p>
         ) : (
@@ -139,12 +159,7 @@ export default async function DashboardPage() {
                     </span>
                   </td>
                   <td>
-                    {/* Online payment (Stripe) is connected in the next step; until then the button is disabled */}
-                    {payment.status === "unpaid" && (
-                      <button type="button" className="button" disabled>
-                        Zaplatit
-                      </button>
-                    )}
+                    {payment.status === "unpaid" && <PayButton paymentId={payment.id} />}
                   </td>
                 </tr>
               ))}
