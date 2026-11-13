@@ -12,7 +12,7 @@ export default async function LoginPage() {
   return (
     <main className="login-page">
       <div className="panel login-panel">
-        <h1>Trenérský portál</h1>
+        <h1>Přihlášení</h1>
         <p className="muted">Přihlaste se e-mailem a heslem, které vám přidělil trenér.</p>
         <LoginForm />
       </div>

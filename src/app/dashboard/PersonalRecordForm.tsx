@@ -23,9 +23,10 @@ export default function PersonalRecordForm({ lift, record }: PersonalRecordFormP
 
   return (
     <form action={formAction} className="form personal-record">
-      <h3>{liftLabels[lift]}</h3>
-
+      {/* Lift name, weight, RPE and button on one line */}
       <div className="inline-form-row">
+        <h3>{liftLabels[lift]}</h3>
+
         <label className="field">
           <span>Váha (kg)</span>
           <input

@@ -9,8 +9,6 @@ export default function SiteHeader({ userName }: SiteHeaderProps) {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <span className="site-title">Trenérský portál</span>
-
         <div className="site-header-user">
           <span className="muted">{userName}</span>
           <form action={signOut}>

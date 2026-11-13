@@ -32,7 +32,7 @@ export default async function CompetitionsPage() {
       {competitions.length === 0 ? (
         <p className="muted">Nejsou naplánované žádné nadcházející závody.</p>
       ) : (
-        <table className="table">
+        <table className="table table-compact admin-competitions-table">
           <thead>
             <tr>
               <th>Datum</th>
@@ -46,10 +46,10 @@ export default async function CompetitionsPage() {
           <tbody>
             {competitions.map((competition) => (
               <tr key={competition.id}>
-                <td data-label="Datum">{formatDate(competition.date)}</td>
-                <td data-label="Název">{competition.name}</td>
-                <td data-label="Místo">{competition.location ?? "—"}</td>
-                <td>
+                <td className="cell-date">{formatDate(competition.date)}</td>
+                <td className="cell-name">{competition.name}</td>
+                <td className="cell-location">{competition.location ?? "—"}</td>
+                <td className="cell-action">
                   <Link href={`/admin/competitions/${competition.id}`}>Upravit</Link>
                 </td>
               </tr>

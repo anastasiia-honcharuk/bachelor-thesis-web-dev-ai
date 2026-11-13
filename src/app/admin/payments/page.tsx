@@ -38,7 +38,7 @@ export default async function PaymentsPage() {
       {payments.length === 0 ? (
         <p className="muted">Zatím nejsou žádné platby.</p>
       ) : (
-        <table className="table">
+        <table className="table table-compact admin-payments-table">
           <thead>
             <tr>
               <th>Období</th>
@@ -54,20 +54,20 @@ export default async function PaymentsPage() {
           <tbody>
             {payments.map((payment) => (
               <tr key={payment.id}>
-                <td data-label="Období">{formatMonth(payment.period)}</td>
-                <td data-label="Klient">{payment.client.full_name}</td>
-                <td data-label="Částka">{formatCzk(payment.amount)}</td>
-                <td data-label="Stav">
+                <td className="cell-month">{formatMonth(payment.period)}</td>
+                <td className="cell-client">{payment.client.full_name}</td>
+                <td className="cell-amount">{formatCzk(payment.amount)}</td>
+                <td className="cell-status">
                   <span
                     className={payment.status === "paid" ? "badge badge-success" : "badge badge-warning"}
                   >
                     {paymentStatusLabels[payment.status]}
                   </span>
                 </td>
-                <td data-label="Zaplaceno dne">
+                <td className="cell-paid-at">
                   {payment.paid_at ? formatTimestampDate(payment.paid_at) : "—"}
                 </td>
-                <td>
+                <td className="cell-action">
                   <Link href={`/admin/payments/${payment.id}`}>Upravit</Link>
                 </td>
               </tr>
