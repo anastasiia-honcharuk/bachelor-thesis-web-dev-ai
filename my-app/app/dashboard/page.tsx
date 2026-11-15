@@ -194,7 +194,7 @@ export default function Dashboard() {
         </form>
       </section>) : (
       <section>
-        <h2>Osobní rekordy (1 RM)</h2>
+        <h2>Osobní rekordy</h2>
         <table>
           <thead>
             <tr>
