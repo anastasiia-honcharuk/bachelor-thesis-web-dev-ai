@@ -1,0 +1,601 @@
+/* Colors and sizes used across the whole app (dark "basement gym" theme) */
+:root {
+  --color-background: #0d0b09;
+  --color-surface: rgba(22, 19, 16, 0.88);
+  --color-text: #e8e2d8;
+  --color-text-muted: #a69d90;
+  --color-border: #3b342c;
+  --color-accent: #e0483c;
+  --color-accent-hover: #f0675c;
+  /* Darker red for button backgrounds, so white text on it stays readable */
+  --color-button: #b3261e;
+  --color-button-hover: #c9332a;
+  --color-input-background: rgba(0, 0, 0, 0.45);
+  --color-success: #8fbf6a;
+  --color-warning: #e0a93c;
+
+  --font-heading: var(--font-oswald), "Arial Narrow", sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --radius: 4px;
+  --page-gutter: 16px;
+  --page-max-width: 1100px;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/*
+  Gym photo behind all pages, darkened so text stays readable.
+  A fixed pseudo-element is used instead of "background-attachment: fixed",
+  which does not work on iOS Safari.
+*/
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(13, 11, 9, 0.55), rgba(13, 11, 9, 0.8)),
+    url("/bg.png") center / cover no-repeat;
+}
+
+/* On phones the photo is not shown, only the plain dark background color of the body */
+@media (max-width: 767px) {
+  body::before {
+    display: none;
+  }
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* Centered page content with side padding, so nothing touches the screen edge on mobile */
+.container {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 24px var(--page-gutter);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+/* Dark semi-transparent box that sits on top of the background photo */
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 24px var(--page-gutter);
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--color-button);
+  border-radius: var(--radius);
+  background: var(--color-button);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-decoration: none; /* links styled as buttons ("Přidat klienta") */
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-button-hover);
+  border-color: var(--color-button-hover);
+  color: #ffffff;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button-secondary {
+  background: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.button-secondary:hover {
+  background: transparent;
+  border-color: var(--color-accent);
+}
+
+/* ---------- Forms ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-input-background);
+  color: var(--color-text);
+  font-size: 1rem; /* 16px keeps iOS Safari from zooming in on focus */
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.form-error {
+  color: var(--color-accent-hover);
+}
+
+.form-success {
+  color: var(--color-success);
+}
+
+/* Input and button on one line (wraps under each other on narrow screens) */
+.inline-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.inline-form-row .field {
+  flex: 1 1 200px;
+}
+
+/* Read-only "label: value" list, e.g. client and month on the payment page */
+.details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin-bottom: 20px;
+}
+
+.details dt {
+  color: var(--color-text-muted);
+}
+
+/* Long values (e.g. an email) wrap instead of making the box wider than its column or the phone screen */
+.details dd {
+  overflow-wrap: anywhere;
+}
+
+.field p {
+  color: var(--color-text);
+  font-size: 1rem;
+  overflow-wrap: anywhere; /* a long read-only email wraps on narrow phones */
+}
+
+.field-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.field-checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-button);
+}
+
+/* Narrower panel for forms, so inputs are not too wide on desktop */
+.form-panel {
+  max-width: 560px;
+  margin-bottom: 24px;
+}
+
+.danger-zone .muted {
+  margin-bottom: 16px;
+}
+
+/* ---------- Client dashboard ---------- */
+
+/* Space between the dashboard panels (personal info, PRs, ...) */
+.dashboard-section {
+  margin-bottom: 24px;
+}
+
+/* Personal info + PRs: stacked on phones, side by side on desktop */
+.dashboard-columns {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* From this width the lift name, kg, RPE and the button fit on one line in the half-width column */
+@media (min-width: 1024px) {
+  .dashboard-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.personal-record {
+  gap: 8px;
+}
+
+/* Smaller minimum width than other forms, so the whole lift fits on one line */
+.personal-record .field {
+  flex-basis: 80px;
+}
+
+/* A line between the three lift forms */
+.personal-record + .personal-record {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* "Platba se zpracovává…" / "Platba proběhla úspěšně" above the payments table */
+.payment-message {
+  margin-bottom: 12px;
+}
+
+.personal-record h3 {
+  flex: 0 0 110px; /* same width for every lift, so the inputs line up */
+  white-space: nowrap; /* "Mrtvý tah" stays on one line */
+  padding-bottom: 10px; /* lines the name up with the middle of the inputs */
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Page heading with a button next to it ---------- */
+
+.page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.page-heading h1 {
+  margin-bottom: 0;
+}
+
+/* ---------- Admin tabs ---------- */
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+}
+
+.tab {
+  padding: 10px 16px;
+  border-bottom: 3px solid transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-heading);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--color-text);
+}
+
+.tab-active {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* ---------- Tables ---------- */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.table th,
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.table th {
+  color: var(--color-text-muted);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Dates and months stay on one line ("11. 11. 2026", "listopad 2026") */
+.table .cell-date,
+.table .cell-month,
+.table .cell-paid-at {
+  white-space: nowrap;
+}
+
+/* On phones every row becomes a card: each cell shows its column name (data-label) on the left */
+@media (max-width: 767px) {
+  .table thead {
+    display: none;
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+
+  .table {
+    background: none;
+    border: none;
+  }
+
+  .table tr {
+    margin-bottom: 12px;
+    padding: 6px 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  /* Only the card has a border; the lines inside it are separated by spacing, not by lines */
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 12px;
+    border-bottom: none;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .table td[data-label]::before {
+    content: attr(data-label);
+    flex-shrink: 0; /* the column name never breaks; a long value wraps instead */
+    color: var(--color-text-muted);
+    text-align: left;
+  }
+
+  /*
+    Compact cards (payments and competitions tables): no column names, the most important value on top.
+    Each table below places its cells on a small grid, e.g. for the client's payments:
+      listopad 2026      12 500 Kč
+      [Nezaplaceno]      [Zaplatit]
+  */
+  .table-compact tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 12px;
+    margin-bottom: 16px;
+    padding: 12px;
+  }
+
+  .table-compact td {
+    display: block;
+    padding: 0;
+    text-align: left;
+  }
+
+  /* Where each cell goes on the card grid */
+  .cell-date { grid-area: date; }
+  .cell-name { grid-area: name; }
+  .cell-location { grid-area: location; }
+  .cell-countdown { grid-area: countdown; }
+  .cell-month { grid-area: month; }
+  .cell-client { grid-area: client; }
+  .cell-amount { grid-area: amount; }
+  .cell-status { grid-area: status; }
+  .cell-action { grid-area: action; }
+
+  .upcoming-competitions-table tr {
+    grid-template-areas:
+      "date countdown"
+      "name name"
+      "location location";
+  }
+
+  .admin-competitions-table tr {
+    grid-template-areas:
+      "date action"
+      "name name"
+      "location location";
+  }
+
+  .client-payments-table tr {
+    grid-template-areas:
+      "month amount"
+      "status action";
+  }
+
+  /* Three columns, so month, status and "Upravit" fit on the second line */
+  .admin-payments-table tr {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      "client client amount"
+      "month status action";
+  }
+
+  /* The payment date is only shown in the desktop table */
+  .admin-payments-table .cell-paid-at {
+    display: none;
+  }
+
+  /* Cells in the right column of the card */
+  .table-compact .cell-countdown,
+  .table-compact .cell-amount,
+  .table-compact .cell-action {
+    justify-self: end;
+    text-align: right;
+  }
+
+  /* Main information stands out, details are smaller and grey */
+  .table-compact .cell-name,
+  .table-compact .cell-client,
+  .table-compact .cell-amount {
+    font-weight: 600;
+  }
+
+  .table-compact .cell-countdown {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .table-compact .cell-location,
+  .admin-payments-table .cell-month {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+}
+
+/* ---------- Small helpers ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.badge-success {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.badge-warning {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+/* Hidden on screen but still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Login page ---------- */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px var(--page-gutter);
+}
+
+.login-panel {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-panel .muted {
+  margin-bottom: 20px;
+}
+
+/* ---------- Header (admin panel + client dashboard) ---------- */
+
+.site-header {
+  background: rgba(13, 11, 9, 0.9);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header-inner {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 12px var(--page-gutter);
+  display: flex;
+  justify-content: flex-end; /* user name and logout button on the right */
+}
+
+.site-header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* "Odhlásit se" stays on one line; a long user name wraps instead */
+.site-header-user .button {
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .panel {
+    padding: 32px;
+  }
+
+  .container {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+}
